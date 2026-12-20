@@ -1,0 +1,40 @@
+server:
+  address: 127.0.0.1
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: VoteGuard
+  datasource:
+    url: ${VG_DB_URL:jdbc:mysql://localhost:3306/voteguard?connectionTimeZone=UTC}
+    username: ${VG_DB_USER:voteguard_app}
+    password: ${VG_DB_PASSWORD}
+    hikari:
+      connection-timeout: 4000
+      maximum-pool-size: 5
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  sql:
+    init:
+      mode: never
+
+voteguard:
+  auth:
+    jwt-secret-base64: ${VG_JWT_SECRET_BASE64}
+    totp-encryption-key-base64: ${VG_TOTP_ENCRYPTION_KEY_BASE64}
+  bootstrap:
+    admin-email: ${VG_BOOTSTRAP_ADMIN_EMAIL:}
+    admin-password: ${VG_BOOTSTRAP_ADMIN_PASSWORD:}
+    admin-name: ${VG_BOOTSTRAP_ADMIN_NAME:VoteGuard Administrator}
+
+  storage:
+    candidate-dir: ${VG_CANDIDATE_DIR:./uploads/candidates}

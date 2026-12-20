@@ -1,0 +1,18 @@
+# Local secrets and generated build files; no Git usage is required.
+.env
+.env.*
+!.env.example
+frontend/node_modules/
+frontend/dist/
+backend/target/
+
+# Local IDE run configurations may contain credentials. Do not commit.
+.idea/
+.run/
+*.iml
+# Runtime photos, backups and local logs (not source code).
+backend/uploads/
+/uploads/
+*.log
+*.sql.gz
+/backups/
